@@ -25,19 +25,63 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:86cc92c96c373b93@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20261203T190000
+DTEND;TZID=America/New_York:20261203T235900
+SUMMARY:Dynamo Weekly One Piece
+DESCRIPTION:Game: One Piece\nStarts: 7:00 PM\nRegistration: 6:00 PM - 7:00
+  PM\nEntry: $5.00
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:One Piece
+END:VEVENT
+BEGIN:VEVENT
+UID:6dc36777c565f728@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20261203T190000
+DTEND;TZID=America/New_York:20261203T235900
+SUMMARY:Dynamo Weekly Gundam
+DESCRIPTION:Game: Gundam\nStarts: 7:00 PM\nRegistration: 6:30 PM - 7:00 PM
+ \nEntry: $5.00
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Gundam
+END:VEVENT
+BEGIN:VEVENT
 UID:7b729bc710667a77@dynamo-events
-DTSTAMP:20261203T165751Z
+DTSTAMP:20261203T173321Z
 DTSTART;TZID=America/New_York:20261206T120000
 DTEND;TZID=America/New_York:20261206T160000
 SUMMARY:December Dynamo League Cup
-DESCRIPTION:Game: Pokemon\nStarts: 12:00 PM\nRegistration: 10:30 AM - 11:3
- 0 AM\nEntry: $30.00
+DESCRIPTION:Game: Pokemon\nStarts: 12:00\nRegistration: 10:30 AM - 11:30 A
+ M\nEntry: $30.00
 LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
 CATEGORIES:Pokemon
 END:VEVENT
 BEGIN:VEVENT
+UID:e80236391dc5993d@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20261206T123000
+DTEND;TZID=America/New_York:20261206T163000
+SUMMARY:cEDH Monthly
+DESCRIPTION:Game: Magic: the Gathering\nStarts: 12:30 PM\nRegistration: 11
+ :00 AM - 12:00 PM\nEntry: $35.00
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Magic: the Gathering
+END:VEVENT
+BEGIN:VEVENT
+UID:dc3bcef22aae2241@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20261206T130000
+DTEND;TZID=America/New_York:20261206T170000
+SUMMARY:Dynamo Weekly Union Arena
+DESCRIPTION:Game: Other\nStarts: 1:00 PM\nRegistration: 11:00 AM - 1:00 PM
+ \nEntry: $5.00
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Other
+END:VEVENT
+BEGIN:VEVENT
 UID:195f221e79221a35@dynamo-events
-DTSTAMP:20261203T165751Z
+DTSTAMP:20261203T173321Z
 DTSTART;TZID=America/New_York:20261210T190000
 DTEND;TZID=America/New_York:20261210T235900
 SUMMARY:December Dynamo League Challenge
@@ -47,8 +91,40 @@ LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
 CATEGORIES:Pokemon
 END:VEVENT
 BEGIN:VEVENT
+UID:e80f00a4e6bd7776@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20261218T190000
+DTEND;TZID=America/New_York:20261218T235900
+SUMMARY:Marvel Double Feature (Two Headed Giant Booster Draft)
+DESCRIPTION:Game: Magic: the Gathering\nStarts: 7:00 PM\nRegistration: 5:3
+ 0 PM - 7:00 PM\nEntry: $20.00
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Magic: the Gathering
+END:VEVENT
+BEGIN:VEVENT
+UID:9ab3487c485a1a6e@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Dynamo Pokemon League 2027 Season 1
+DESCRIPTION:Game: Pokemon\nEntry: Free
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Pokemon
+END:VEVENT
+BEGIN:VEVENT
+UID:28998c2e5005b00a@dynamo-events
+DTSTAMP:20261203T173321Z
+DTSTART;TZID=America/New_York:20270119T183000
+DTEND;TZID=America/New_York:20270119T223000
+SUMMARY:Star Trek January Commander Party
+DESCRIPTION:Game: Magic: the Gathering\nStarts: 6:30 PM\nRegistration: 5:3
+ 0 PM - 6:30 PM
+LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
+CATEGORIES:Magic: the Gathering
+END:VEVENT
+BEGIN:VEVENT
 UID:345b4fbe30f39028@dynamo-events
-DTSTAMP:20261203T165751Z
+DTSTAMP:20261203T173321Z
 DTSTART;TZID=America/New_York:20270123T120000
 DTEND;TZID=America/New_York:20270123T160000
 SUMMARY:Dynamo Private 2K Event
@@ -56,27 +132,5 @@ DESCRIPTION:Game: Pokemon\nStarts: 12:00 PM\nRegistration: 10:30-11:30\nEn
  try: Free
 LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
 CATEGORIES:Pokemon
-END:VEVENT
-BEGIN:VEVENT
-UID:fdf7bfba43e6577e@dynamo-events
-DTSTAMP:20261203T165751Z
-DTSTART;TZID=America/New_York:20261206T123000
-DTEND;TZID=America/New_York:20261206T163000
-SUMMARY:eEDH Monthly
-DESCRIPTION:Game: Magic: the Gathering\nStarts: 12:30 PM\nRegistration: 10
- :00 AM - 12:00\nEntry: $30.00
-LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
-CATEGORIES:Magic: the Gathering
-END:VEVENT
-BEGIN:VEVENT
-UID:44643c335e5aa1ee@dynamo-events
-DTSTAMP:20261203T165751Z
-DTSTART;TZID=America/New_York:20261218T190000
-DTEND;TZID=America/New_York:20261218T235900
-SUMMARY:Marvel Double Feature
-DESCRIPTION:Game: Magic: the Gathering\nStarts: 7:00 PM\nRegistration: 5:3
- 0 PM - 7:00 PM\nEntry: $20.00
-LOCATION:Dynamo Collectibles\, 4150 Cleveland Ave\, Fort Myers\, FL 33901
-CATEGORIES:Magic: the Gathering
 END:VEVENT
 END:VCALENDAR

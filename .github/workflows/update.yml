@@ -23,13 +23,10 @@ jobs:
 
       - name: Build events.json + events.ics from the sheet feed
         env:
-          EVENTS_FEED_URL: ${{ secrets.EVENTS_FEED_URL }}
-        run: |
-          if [ -z "$EVENTS_FEED_URL" ]; then
-            echo "EVENTS_FEED_URL secret is not set yet — skipping."
-            exit 0
-          fi
-          node scripts/build.mjs
+          # Public read-only feed (Apps Script web app, "Anyone" access).
+          # Returns only customer-facing fields, so the URL is not sensitive.
+          EVENTS_FEED_URL: "https://script.google.com/macros/s/AKfycby-c1AHnNMw8_jdAYHmSRflUCqEfqVc_PHb3PjKzAoTKyH_FSGYo1WO_FDz3FODO0G3xA/exec"
+        run: node scripts/build.mjs
 
       - name: Commit if anything changed
         run: |

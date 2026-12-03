@@ -1,13 +1,22 @@
 {
-  "updated": "2026-12-03T16:00:00Z",
+  "updated": "2026-12-03T17:33:21.072Z",
   "events": [
     {
-      "game": "Pokemon",
-      "title": "Dynamo League",
-      "date": null,
+      "game": "One Piece",
+      "title": "Dynamo Weekly One Piece",
+      "date": "2026-12-03",
       "dateText": "",
-      "fee": "$6.00",
-      "registration": "5:45PM-6:45PM",
+      "fee": "$5.00",
+      "registration": "6:00 PM - 7:00 PM",
+      "start": "7:00 PM"
+    },
+    {
+      "game": "Gundam",
+      "title": "Dynamo Weekly Gundam",
+      "date": "2026-12-03",
+      "dateText": "",
+      "fee": "$5.00",
+      "registration": "6:30 PM - 7:00 PM",
       "start": "7:00 PM"
     },
     {
@@ -17,7 +26,25 @@
       "dateText": "",
       "fee": "$30.00",
       "registration": "10:30 AM - 11:30 AM",
-      "start": "12:00 PM"
+      "start": "12:00"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "cEDH Monthly",
+      "date": "2026-12-06",
+      "dateText": "",
+      "fee": "$35.00",
+      "registration": "11:00 AM - 12:00 PM",
+      "start": "12:30 PM"
+    },
+    {
+      "game": "Other",
+      "title": "Dynamo Weekly Union Arena",
+      "date": "2026-12-06",
+      "dateText": "",
+      "fee": "$5.00",
+      "registration": "11:00 AM - 1:00 PM",
+      "start": "1:00 PM"
     },
     {
       "game": "Pokemon",
@@ -29,6 +56,33 @@
       "start": "7:00 PM"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Marvel Double Feature (Two Headed Giant Booster Draft)",
+      "date": "2026-12-18",
+      "dateText": "",
+      "fee": "$20.00",
+      "registration": "5:30 PM - 7:00 PM",
+      "start": "7:00 PM"
+    },
+    {
+      "game": "Pokemon",
+      "title": "Dynamo Pokemon League 2027 Season 1",
+      "date": "2027-01-01",
+      "dateText": "",
+      "fee": "Free",
+      "registration": "",
+      "start": ""
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Star Trek January Commander Party",
+      "date": "2027-01-19",
+      "dateText": "",
+      "fee": "",
+      "registration": "5:30 PM - 6:30 PM",
+      "start": "6:30 PM"
+    },
+    {
       "game": "Pokemon",
       "title": "Dynamo Private 2K Event",
       "date": "2027-01-23",
@@ -38,31 +92,13 @@
       "start": "12:00 PM"
     },
     {
-      "game": "Magic: the Gathering",
-      "title": "eEDH Monthly",
-      "date": "2026-12-06",
-      "dateText": "",
-      "fee": "$30.00",
-      "registration": "10:00 AM - 12:00",
-      "start": "12:30 PM"
-    },
-    {
-      "game": "Magic: the Gathering",
-      "title": "Marvel Double Feature",
-      "date": "2026-12-18",
-      "dateText": "",
-      "fee": "$20.00",
-      "registration": "5:30 PM - 7:00 PM",
-      "start": "7:00 PM"
-    },
-    {
-      "game": "One Piece",
-      "title": "Casual Bracket 3 Commander",
+      "game": "Pokemon",
+      "title": "Dynamo League",
       "date": null,
-      "dateText": "Every Tuesday",
-      "fee": "Free",
-      "registration": "",
-      "start": "6:30 PM"
+      "dateText": "",
+      "fee": "$6.00",
+      "registration": "5:45PM-6:45PM",
+      "start": "7:00 PM"
     }
   ]
 }

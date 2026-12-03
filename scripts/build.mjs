@@ -26,8 +26,8 @@ const norm = (e) => ({
   date: e.date || null,
   dateText: e.dateText || '',
   fee: normFee(e.fee),
-  registration: String(e.registration || '').trim(),
-  start: String(e.start || '').trim(),
+  registration: normTime(e.registration),
+  start: normTime(e.start),
 });
 
 // Manually-added events (events-manual.json) are merged in and survive every
@@ -61,7 +61,29 @@ console.log(`Wrote ${events.length} events.`);
 function normFee(f) {
   const s = String(f || '').trim();
   if (!s) return '';
-  return /^\$?0(\.00)?$/.test(s) ? 'Free' : s;
+  if (/^\$?0(\.0+)?$/.test(s)) return 'Free';
+  // A bare number (some tabs store the fee unformatted, e.g. "5") -> "$5.00"
+  if (/^\d+(\.\d+)?$/.test(s)) return Number(s) === 0 ? 'Free' : '$' + Number(s).toFixed(2);
+  return s;
+}
+
+// Some tabs store times as a spreadsheet serial fraction (0.7916667 = 7:00 PM)
+// instead of "7:00 PM". Convert any bare 0-1 decimal to a clock time; leave
+// real strings ("5:45PM-6:45PM", "10:30 AM - 11:30 AM") untouched.
+function normTime(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (/^\d*\.\d+$/.test(s)) {
+    const frac = Number(s);
+    if (frac >= 0 && frac < 1) {
+      let mins = Math.round(frac * 24 * 60);
+      let h = Math.floor(mins / 60), m = mins % 60;
+      const ap = h >= 12 ? 'PM' : 'AM';
+      let h12 = h % 12; if (h12 === 0) h12 = 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+    }
+  }
+  return s;
 }
 
 export function parseTime(s) {
