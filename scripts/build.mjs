@@ -20,7 +20,7 @@ else {
 }
 if (!data || !Array.isArray(data.events)) throw new Error('Feed has no events array');
 
-const events = data.events.map((e) => ({
+const norm = (e) => ({
   game: String(e.game || 'Other'),
   title: String(e.title || '').trim(),
   date: e.date || null,
@@ -28,7 +28,22 @@ const events = data.events.map((e) => ({
   fee: normFee(e.fee),
   registration: String(e.registration || '').trim(),
   start: String(e.start || '').trim(),
-})).filter((e) => e.title);
+});
+
+// Manually-added events (events-manual.json) are merged in and survive every
+// daily rebuild. A manual event with the same game+title+date as a sheet event
+// wins, so you can also override a sheet row here.
+let manual = [];
+if (existsSync('events-manual.json')) {
+  try {
+    const m = JSON.parse(readFileSync('events-manual.json', 'utf8'));
+    manual = (Array.isArray(m) ? m : m.events || []).map(norm).filter((e) => e.title);
+  } catch (err) { console.warn('events-manual.json skipped:', err.message); }
+}
+const key = (e) => `${e.game}|${e.title}|${e.date || e.dateText}`.toLowerCase();
+const manualKeys = new Set(manual.map(key));
+const feed = data.events.map(norm).filter((e) => e.title && !manualKeys.has(key(e)));
+const events = [...feed, ...manual];
 
 const out = { updated: data.updated || new Date().toISOString(), events };
 const json = JSON.stringify(out, null, 2) + '\n';

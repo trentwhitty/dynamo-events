@@ -1,0 +1,5 @@
+[
+  {
+    "_comment": "Manually-added events live here and are merged into the page on every daily sync, so they never get wiped. Claude edits this file when you ask to add an event. Fields: game, title, date (YYYY-MM-DD, or null for weekly/ongoing), dateText (e.g. 'Every Tuesday'), fee, registration, start. Delete this placeholder when adding real ones."
+  }
+]
