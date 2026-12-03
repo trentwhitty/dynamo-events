@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamo Collectibles Events</title>
+<meta name="description" content="Upcoming tournaments, leagues and pre-releases at Dynamo Collectibles, 4150 Cleveland Ave, Fort Myers, FL.">
+<meta property="og:title" content="Dynamo Collectibles Events">
+<meta property="og:description" content="Tournaments, leagues and pre-releases at Dynamo Collectibles in Fort Myers.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f2c; --bg2:#121a45; --card:#151e52; --card2:#1b2663; --line:rgba(255,255,255,.09);
+  --text:#f4f6ff; --muted:#a9b2da; --yellow:#ffd21f; --red:#e8202a; --blue:#2f55ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 50% -120px,rgba(47,85,255,.45),transparent 70%),
+             radial-gradient(600px 400px at 100% 30%,rgba(232,32,42,.14),transparent 70%),
+             radial-gradient(600px 400px at 0% 70%,rgba(255,210,31,.08),transparent 70%)}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+
+header{text-align:center;padding:36px 0 18px}
+header img{width:min(300px,72vw);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;font-size:clamp(40px,8vw,64px);line-height:1;margin-top:14px;
+  color:var(--yellow);text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 30px rgba(255,210,31,.25)}
+.sub{color:var(--muted);margin-top:8px;font-size:15px}
+.sub a{text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.3)}
+
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--yellow);color:#111;box-shadow:0 6px 0 #b48f00,0 10px 24px rgba(255,210,31,.25)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #b48f00}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line)}
+.btn svg{width:17px;height:17px}
+
+.toolbar{position:sticky;top:0;z-index:5;margin:26px -16px 0;padding:12px 16px;background:rgba(10,15,44,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toolbar-inner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.chip[aria-pressed="true"]{background:var(--text);color:#0a0f2c;border-color:var(--text)}
+.views{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.views button{border:0;background:none;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 13px;border-radius:999px;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+main{padding:10px 0 40px}
+.month-h{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.05em;margin:28px 0 12px;display:flex;align-items:center;gap:12px}
+.month-h::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.ev{display:flex;gap:16px;align-items:stretch;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--yellow))}
+.date{flex:none;width:68px;border-radius:13px;background:#0b112f;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;text-align:center}
+.date .mo{font:800 11px Inter,sans-serif;letter-spacing:.12em;color:var(--red)}
+.date .d{font-family:Bangers,Impact,sans-serif;font-size:34px;line-height:1;margin:2px 0}
+.date .wd{font:600 11px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.info{min-width:0;flex:1}
+.tag{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.soon{margin-left:6px;background:var(--red);color:#fff;border-color:var(--red)}
+.ev h3{font-size:18px;font-weight:800;line-height:1.25;margin:7px 0 8px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13.5px}
+.meta b{color:var(--text);font-weight:600}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.meta svg{width:15px;height:15px;opacity:.7}
+.add{flex:none;align-self:center;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);text-decoration:none}
+.add:hover{background:rgba(255,255,255,.12)}
+.add svg{width:18px;height:18px}
+
+/* month grid */
+.cal{margin-top:20px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav h2{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.05em}
+.cal-nav button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:18px;cursor:pointer}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font:700 11px Inter,sans-serif;color:var(--muted);letter-spacing:.08em;padding:4px 0}
+.cell{min-height:92px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:3px;cursor:default;text-align:left;color:inherit;font:inherit}
+.cell.out{opacity:.3}
+.cell.has{cursor:pointer;background:rgba(255,255,255,.06)}
+.cell.today{border-color:var(--yellow)}
+.cell.sel{outline:2px solid var(--blue)}
+.cell .n{font:700 12px Inter,sans-serif;color:var(--muted)}
+.cell.today .n{color:var(--yellow)}
+.pill{font:600 11px/1.25 Inter,sans-serif;padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--c) 22%,transparent);color:#fff;border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.day-list{margin-top:16px}
+
+.weekly{margin-top:34px}
+.empty{text-align:center;color:var(--muted);padding:50px 10px;border:1px dashed var(--line);border-radius:18px;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+footer p+p{margin-top:6px}
+
+@media (max-width:640px){
+  .ev{gap:12px;padding:12px}
+  .date{width:58px}
+  .date .d{font-size:28px}
+  .add{display:none}
+  .cell{min-height:52px;padding:4px}
+  .pill{display:none}
+  .dots{display:flex}
+  .toolbar-inner{flex-direction:column;align-items:stretch}
+  .views{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="Dynamo Collectibles" width="640" height="332">
+    <h1>Upcoming Events</h1>
+    <p class="sub">Tournaments, leagues &amp; pre-releases at <a href="https://maps.google.com/?q=Dynamo+Collectibles+4150+Cleveland+Ave+Fort+Myers+FL" target="_blank" rel="noopener">4150 Cleveland Ave, Fort Myers</a></p>
+    <div class="actions">
+      <a class="btn primary" id="subscribe" href="events.ics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>
+        Add all events to my calendar
+      </a>
+      <a class="btn ghost" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="chips" id="chips" role="group" aria-label="Filter by game"></div>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="cal" aria-pressed="false">Calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" aria-live="polite"><p class="empty">Loading events…</p></main>
+
+  <footer>
+    <p><b>Dynamo Collectibles</b> · 4150 Cleveland Ave, Fort Myers, FL 33901</p>
+    <p id="updated"></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const COLORS={'pokemon':'#ffd21f','pokémon':'#ffd21f','magic: the gathering':'#b07cff','magic':'#b07cff','one piece':'#ff4d4d',
+    'cyberpunk':'#26e0ff','gundam':'#4d7bff','dragon ball':'#ff9a1f','shard bug':'#45e07a','palworld':'#3fd3c4','other':'#c3c9e6'};
+  const FALLBACK=['#ff6ad5','#7cf0ff','#b6ff5c','#ffb35c'];
+  const colorFor=(g)=>{const k=g.toLowerCase();if(COLORS[k])return COLORS[k];let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return FALLBACK[h%FALLBACK.length];};
+  const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const parseD=(s)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+  const ymd=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const todayStr=ymd(new Date());
+
+  // Calendar subscription links
+  const icsUrl=new URL('events.ics',location.href).href;
+  const webcal=icsUrl.replace(/^https?:/,'webcal:');
+  if(location.protocol==='https:'){document.getElementById('subscribe').href=webcal;}
+  document.getElementById('gcal').href='https://calendar.google.com/calendar/r?cid='+encodeURIComponent(webcal);
+
+  let all=[],game='All',view='list',calMonth=null,selDay=null;
+  try{const v=localStorage.getItem('dyn-view');if(v==='cal'||v==='list')view=v;}catch(e){}
+
+  const icon={
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+    tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M12 12.5v5M9.5 15h5"/></svg>'
+  };
+
+  function parseTime(s){
+    const m=String(s||'').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m?/i)||String(s||'').match(/(\d{1,2}):(\d{2})/);
+    if(!m)return null;let h=+m[1];const mi=+(m[2]||0);const ap=m[3]?m[3].toLowerCase():null;
+    if(ap==='p'&&h<12)h+=12;if(ap==='a'&&h===12)h=0;if(!ap&&h>=1&&h<=8)h+=12;
+    return (h>23||mi>59)?null:{h,mi};
+  }
+  function gcalLink(e){
+    const t=parseTime(e.start)||parseTime(e.registration);const d=e.date.replace(/-/g,'');const p=n=>String(n).padStart(2,'0');
+    let dates;
+    if(t){const eh=Math.min(t.h+4,23);dates=`${d}T${p(t.h)}${p(t.mi)}00/${d}T${p(eh)}${p(eh===23?59:t.mi)}00`;}
+    else{const n=parseD(e.date);n.setDate(n.getDate()+1);dates=`${d}/${ymd(n).replace(/-/g,'')}`;}
+    const details=[`Game: ${e.game}`,e.start&&`Starts: ${e.start}`,e.registration&&`Registration: ${e.registration}`,e.fee&&`Entry: ${e.fee}`].filter(Boolean).join('\n');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+dates+'&ctz=America/New_York&details='+encodeURIComponent(details)+'&location='+encodeURIComponent('Dynamo Collectibles, 4150 Cleveland Ave, Fort Myers, FL 33901');
+  }
+
+  function card(e){
+    const d=parseD(e.date);const c=colorFor(e.game);
+    const diff=Math.round((d-parseD(todayStr))/864e5);
+    const soon=diff===0?'Today':diff===1?'Tomorrow':'';
+    const meta=[
+      e.start&&`<span>${icon.clock}Starts <b>${esc(e.start)}</b></span>`,
+      e.registration&&`<span>${icon.pen}Registration <b>${esc(e.registration)}</b></span>`,
+      e.fee&&`<span>${icon.tag}Entry <b>${esc(e.fee)}</b></span>`
+    ].filter(Boolean).join('');
+    return `<article class="ev" style="--c:${c}">
+      <div class="date"><span class="mo">${MONTHS[d.getMonth()].slice(0,3).toUpperCase()}</span><span class="d">${d.getDate()}</span><span class="wd">${WD[d.getDay()]}</span></div>
+      <div class="info"><span class="tag">${esc(e.game)}</span>${soon?`<span class="tag soon">${soon}</span>`:''}
+        <h3>${esc(e.title)}</h3><div class="meta">${meta}</div></div>
+      <a class="add" href="${gcalLink(e)}" target="_blank" rel="noopener" title="Add to Google Calendar" aria-label="Add ${esc(e.title)} to Google Calendar">${icon.plus}</a>
+    </article>`;
+  }
+
+  function filtered(){return all.filter(e=>game==='All'||e.game===game);}
+
+  function renderChips(){
+    const games=[...new Set(all.map(e=>e.game))].sort();
+    const el=document.getElementById('chips');
+    el.innerHTML=['All',...games].map(g=>`<button type="button" class="chip" data-g="${esc(g)}" aria-pressed="${g===game}">${g==='All'?'':`<span class="dot" style="background:${colorFor(g)}"></span>`}${esc(g==='All'?'All games':g)}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{game=b.dataset.g;selDay=null;renderChips();render();});
+  }
+
+  function renderList(list){
+    const dated=list.filter(e=>e.date),undated=list.filter(e=>!e.date);
+    if(!dated.length&&!undated.length)return `<p class="empty">No upcoming ${game==='All'?'':esc(game)+' '}events yet. Check back soon!</p>`;
+    let html='',cur='';
+    for(const e of dated){const d=parseD(e.date);const k=MONTHS[d.getMonth()]+' '+d.getFullYear();
+      if(k!==cur){html+=`<h2 class="month-h">${k}</h2>`;cur=k;}html+=card(e);}
+    if(undated.length){html+=`<section class="weekly"><h2 class="month-h">Weekly &amp; ongoing</h2>`+undated.map(e=>{
+      const c=colorFor(e.game);const meta=[e.dateText&&`<span><b>${esc(e.dateText)}</b></span>`,e.start&&`<span>${icon.clock}Starts <b>${esc(e.start)}</b></span>`,e.registration&&`<span>${icon.pen}Registration <b>${esc(e.registration)}</b></span>`,e.fee&&`<span>${icon.tag}Entry <b>${esc(e.fee)}</b></span>`].filter(Boolean).join('');
+      return `<article class="ev" style="--c:${c}"><div class="info"><span class="tag">${esc(e.game)}</span><h3>${esc(e.title)}</h3><div class="meta">${meta}</div></div></article>`;}).join('')+`</section>`;}
+    return html;
+  }
+
+  function renderCal(list){
+    const dated=list.filter(e=>e.date);
+    const first=dated.length?parseD(dated[0].date):new Date();
+    const last=dated.length?parseD(dated[dated.length-1].date):new Date();
+    const minM=new Date(Math.min(new Date().setDate(1),new Date(first).setDate(1)));
+    minM.setDate(1);
+    const maxM=new Date(last.getFullYear(),last.getMonth(),1);
+    if(!calMonth||calMonth<minM)calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+    if(calMonth>maxM&&maxM>=minM)calMonth=new Date(maxM);
+    const byDay={};dated.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
+    const y=calMonth.getFullYear(),m=calMonth.getMonth();
+    const start=new Date(y,m,1-new Date(y,m,1).getDay());
+    let cells=WD.map(w=>`<div class="dow">${w.toUpperCase()}</div>`).join('');
+    for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+      if(i>=35&&d.getMonth()!==m)break;
+      const k=ymd(d),evs=byDay[k]||[];
+      const cls=['cell',d.getMonth()!==m&&'out',evs.length&&'has',k===todayStr&&'today',k===selDay&&'sel'].filter(Boolean).join(' ');
+      cells+=`<button type="button" class="${cls}" data-day="${k}" ${evs.length?'':'tabindex="-1"'} aria-label="${MONTHS[d.getMonth()]} ${d.getDate()}${evs.length?', '+evs.length+' event'+(evs.length>1?'s':''):''}">
+        <span class="n">${d.getDate()}</span>${evs.map(e=>`<span class="pill" style="--c:${colorFor(e.game)}">${esc(e.title)}</span>`).join('')}
+        <span class="dots">${evs.map(e=>`<i style="--c:${colorFor(e.game)}"></i>`).join('')}</span></button>`;}
+    const prevOk=new Date(y,m-1,1)>=new Date(minM.getFullYear(),minM.getMonth(),1);
+    const nextOk=new Date(y,m+1,1)<=maxM;
+    const sel=selDay&&byDay[selDay]?`<div class="day-list">${byDay[selDay].map(card).join('')}</div>`:
+      `<p class="sub" style="text-align:center;margin-top:14px">Tap a day with events to see the details.</p>`;
+    return `<section class="cal"><div class="cal-nav"><button type="button" id="prev" aria-label="Previous month" ${prevOk?'':'disabled'}>‹</button><h2>${MONTHS[m]} ${y}</h2><button type="button" id="next" aria-label="Next month" ${nextOk?'':'disabled'}>›</button></div><div class="grid">${cells}</div>${sel}</section>`;
+  }
+
+  function render(){
+    const list=filtered();const main=document.getElementById('main');
+    main.innerHTML=view==='list'?renderList(list):renderCal(list);
+    if(view==='cal'){
+      const go=(n)=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+n,1);selDay=null;render();};
+      const p=document.getElementById('prev'),n=document.getElementById('next');
+      if(p)p.onclick=()=>go(-1);if(n)n.onclick=()=>go(1);
+      main.querySelectorAll('.cell.has').forEach(c=>c.onclick=()=>{selDay=c.dataset.day;render();const dl=main.querySelector('.day-list');if(dl)dl.scrollIntoView({block:'nearest'});});
+    }
+  }
+
+  document.querySelectorAll('.views button').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.view===view));
+    b.onclick=()=>{view=b.dataset.view;try{localStorage.setItem('dyn-view',view);}catch(e){}
+      document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();};
+  });
+
+  fetch('events.json?d='+todayStr,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{
+    all=(data.events||[]).filter(e=>!e.date||e.date>=todayStr);
+    all.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+    if(data.updated){const u=new Date(data.updated);document.getElementById('updated').textContent='Updated '+u.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
+    renderChips();render();
+  }).catch(()=>{document.getElementById('main').innerHTML='<p class="empty">Couldn\'t load events right now. Please try again in a bit.</p>';});
+})();
+</script>
+</body>
+</html>
