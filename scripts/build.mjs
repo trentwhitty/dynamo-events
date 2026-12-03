@@ -42,7 +42,22 @@ if (existsSync('events-manual.json')) {
 }
 const key = (e) => `${e.game}|${e.title}|${e.date || e.dateText}`.toLowerCase();
 const manualKeys = new Set(manual.map(key));
-const feed = data.events.map(norm).filter((e) => e.title && !manualKeys.has(key(e)));
+
+// Events to drop from the public page (events-hidden.json): a list of title
+// strings, or {title, date?} objects. Matched case-insensitively on the title.
+// Lets us hide a sheet row without editing Dynamo's doc; survives daily syncs.
+let hidden = [];
+if (existsSync('events-hidden.json')) {
+  try {
+    const h = JSON.parse(readFileSync('events-hidden.json', 'utf8'));
+    hidden = (Array.isArray(h) ? h : []).map((x) => (typeof x === 'string' ? { title: x } : x))
+      .filter((x) => x && x.title);
+  } catch (err) { console.warn('events-hidden.json skipped:', err.message); }
+}
+const isHidden = (e) => hidden.some((h) =>
+  e.title.toLowerCase() === String(h.title).toLowerCase() && (!h.date || h.date === e.date));
+
+const feed = data.events.map(norm).filter((e) => e.title && !manualKeys.has(key(e)) && !isHidden(e));
 const events = [...feed, ...manual];
 
 const out = { updated: data.updated || new Date().toISOString(), events };
