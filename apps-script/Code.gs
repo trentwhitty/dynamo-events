@@ -51,7 +51,7 @@ function buildPublicEvents() {
       const title = cell(r, c.event);
       if (!title) continue;
       if (cell(r, c.approval).toLowerCase() !== 'approved') continue;
-      if (/\[hidden\]/i.test(cell(r, c.notes))) continue;
+      if (/\[hidden\]|do not copy|not ready|do not post|not for public|coming soon/i.test(cell(r, c.notes))) continue;
 
       let date = '';
       const raw = vals[r][c.date];

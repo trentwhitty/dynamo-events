@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T17:35:45.005Z",
+  "updated": "2026-12-03T17:43:35.985Z",
   "events": [
     {
       "game": "One Piece",
@@ -63,15 +63,6 @@
       "fee": "$20.00",
       "registration": "5:30 PM - 7:00 PM",
       "start": "7:00 PM"
-    },
-    {
-      "game": "Pokemon",
-      "title": "Dynamo Pokemon League 2027 Season 1",
-      "date": "2027-01-01",
-      "dateText": "",
-      "fee": "Free",
-      "registration": "",
-      "start": ""
     },
     {
       "game": "Magic: the Gathering",
