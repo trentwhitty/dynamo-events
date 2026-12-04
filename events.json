@@ -1,24 +1,6 @@
 {
-  "updated": "2026-12-03T17:43:35.985Z",
+  "updated": "2026-12-04T19:37:10.146Z",
   "events": [
-    {
-      "game": "One Piece",
-      "title": "Dynamo Weekly One Piece",
-      "date": "2026-12-03",
-      "dateText": "",
-      "fee": "$5.00",
-      "registration": "6:00 PM - 7:00 PM",
-      "start": "7:00 PM"
-    },
-    {
-      "game": "Gundam",
-      "title": "Dynamo Weekly Gundam",
-      "date": "2026-12-03",
-      "dateText": "",
-      "fee": "$5.00",
-      "registration": "6:30 PM - 7:00 PM",
-      "start": "7:00 PM"
-    },
     {
       "game": "Pokemon",
       "title": "December Dynamo League Cup",
