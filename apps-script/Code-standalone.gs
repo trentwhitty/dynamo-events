@@ -54,12 +54,27 @@ function buildPublicEvents() {
         var m = String(disp[r][c.date]).match(/\d{4}-\d{2}-\d{2}/);
         if (m) date = m[0];
       }
-      if (date && date < today) continue;
+
+      // The date cell may be a single date, a recurring rule
+      // ("Starts 2026-11-18 • Every Wednesday") or a dated range
+      // ("Starts 2026-11-14 to 2026-12-19 (Every Saturday)"). Pass the raw
+      // text through so the site can expand recurring events into every date;
+      // only drop events that are definitely over.
+      var rawDate = cell(r, c.date);
+      var recurring = /every\s+(sun|mon|tue|wed|thu|fri|sat)/i.test(rawDate);
+      var allDates = rawDate.match(/\d{4}-\d{2}-\d{2}/g) || [];
+      var endDate = allDates.length >= 2 ? allDates[allDates.length - 1] : '';
+      if (recurring || allDates.length >= 2) {
+        if (endDate && endDate < today) continue;
+      } else if (date && date < today) {
+        continue;
+      }
 
       events.push({
         game: game, title: title,
         date: date || null,
-        dateText: date ? '' : cell(r, c.date),
+        dateText: date ? '' : rawDate,
+        dateRaw: rawDate,
         fee: cell(r, c.fee),
         registration: cell(r, c.reg),
         start: cell(r, c.start)

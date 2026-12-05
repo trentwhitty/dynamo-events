@@ -9,6 +9,7 @@ const SRC = process.env.EVENTS_SOURCE_FILE; // optional local JSON for testing
 const TZ = 'America/New_York';
 const SITE = 'Dynamo Collectibles';
 const LOCATION = 'Dynamo Collectibles, 4150 Cleveland Ave, Fort Myers, FL 33901';
+const WINDOW_DAYS = 112; // how far ahead to lay out recurring (weekly) events (~16 weeks)
 
 let data;
 if (SRC) data = JSON.parse(readFileSync(SRC, 'utf8'));
@@ -20,15 +21,68 @@ else {
 }
 if (!data || !Array.isArray(data.events)) throw new Error('Feed has no events array');
 
-const norm = (e) => ({
-  game: String(e.game || 'Other'),
-  title: String(e.title || '').trim(),
-  date: e.date || null,
-  dateText: e.dateText || '',
-  fee: normFee(e.fee),
-  registration: normTime(e.registration),
-  start: normTime(e.start),
-});
+// ---- date helpers (local, no timezone math needed — dates are plain Y-M-D) ----
+const WD = { sun: 0, sunday: 0, mon: 1, monday: 1, tue: 2, tuesday: 2, wed: 3, wednesday: 3,
+  thu: 4, thursday: 4, fri: 5, friday: 5, sat: 6, saturday: 6 };
+const WD_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const parseYmd = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const TODAY = ymd(new Date());
+const WINDOW_END = addDays(TODAY, WINDOW_DAYS);
+
+// Work out what a date cell means: a single day, a dated range, a weekly
+// recurrence ("Starts 2026-11-18 • Every Wednesday"), or an open-ended note.
+function schedule(e) {
+  const rawText = String(e.dateRaw || e.dateText || '').trim();
+  const dates = rawText.match(/\d{4}-\d{2}-\d{2}/g) || [];
+  const wd = rawText.match(/every\s+(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|wed|thu|fri|sat)/i);
+  if (wd) {
+    const weekday = WD[wd[1].toLowerCase()];
+    const end = dates.length >= 2 ? dates[dates.length - 1] : null; // open-ended if none
+    return { kind: 'weekly', weekday, start: dates[0] || null, end, text: `Every ${WD_NAME[weekday]}` };
+  }
+  if (dates.length >= 2) return { kind: 'range', start: dates[0], end: dates[dates.length - 1], text: rawText };
+  const single = e.date || dates[0] || null;
+  if (single) return { kind: 'single', date: single };
+  return { kind: 'none', text: rawText };
+}
+
+// Turn one feed row into zero or more site events. Recurring rows fan out into
+// one entry per occurrence (today → WINDOW_END, or the series end if sooner).
+function expand(e) {
+  const base = {
+    game: String(e.game || 'Other'),
+    title: String(e.title || '').trim(),
+    fee: normFee(e.fee),
+    registration: normTime(e.registration),
+    start: normTime(e.start),
+  };
+  if (!base.title) return [];
+  const s = schedule(e);
+
+  if (s.kind === 'single') {
+    if (s.date < TODAY) return [];
+    return [{ ...base, date: s.date, dateText: '' }];
+  }
+  if (s.kind === 'weekly') {
+    const end = s.end && s.end < WINDOW_END ? s.end : WINDOW_END;
+    const from = s.start && s.start > TODAY ? s.start : TODAY;
+    const out = [];
+    const d = parseYmd(from);
+    while (d.getDay() !== s.weekday) d.setDate(d.getDate() + 1);
+    for (let i = 0; i < 60 && ymd(d) <= end; i++, d.setDate(d.getDate() + 7)) {
+      out.push({ ...base, date: ymd(d), dateText: s.text, recurring: true, series: base.game + '|' + base.title });
+    }
+    return out;
+  }
+  if (s.kind === 'range') {
+    if (s.end < TODAY) return [];
+    return [{ ...base, date: s.start > TODAY ? s.start : TODAY, dateText: s.text, recurring: true, series: base.game + '|' + base.title }];
+  }
+  // no date at all → an ongoing / weekly note with no parseable schedule
+  return [{ ...base, date: null, dateText: s.text }];
+}
 
 // Manually-added events (events-manual.json) are merged in and survive every
 // daily rebuild. A manual event with the same game+title+date as a sheet event
@@ -37,7 +91,7 @@ let manual = [];
 if (existsSync('events-manual.json')) {
   try {
     const m = JSON.parse(readFileSync('events-manual.json', 'utf8'));
-    manual = (Array.isArray(m) ? m : m.events || []).map(norm).filter((e) => e.title);
+    manual = (Array.isArray(m) ? m : m.events || []).flatMap(expand).filter((e) => e.title);
   } catch (err) { console.warn('events-manual.json skipped:', err.message); }
 }
 const key = (e) => `${e.game}|${e.title}|${e.date || e.dateText}`.toLowerCase();
@@ -57,8 +111,8 @@ if (existsSync('events-hidden.json')) {
 const isHidden = (e) => hidden.some((h) =>
   e.title.toLowerCase() === String(h.title).toLowerCase() && (!h.date || h.date === e.date));
 
-const feed = data.events.map(norm).filter((e) => e.title && !manualKeys.has(key(e)) && !isHidden(e));
-const events = [...feed, ...manual];
+const feed = data.events.flatMap(expand).filter((e) => e.title && !manualKeys.has(key(e)) && !isHidden(e));
+const events = [...feed, ...manual].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
 
 const out = { updated: data.updated || new Date().toISOString(), events };
 const json = JSON.stringify(out, null, 2) + '\n';
@@ -138,7 +192,7 @@ function toICS(list) {
   ];
   for (const e of list) {
     if (!e.date) continue;
-    const ymd = e.date.replace(/-/g, '');
+    const ymdv = e.date.replace(/-/g, '');
     const uid = createHash('sha1').update(`${e.game}|${e.title}|${e.date}`).digest('hex').slice(0, 16);
     const t = parseTime(e.start) || parseTime(e.registration);
     const desc = [
@@ -150,11 +204,11 @@ function toICS(list) {
     lines.push('BEGIN:VEVENT', `UID:${uid}@dynamo-events`, `DTSTAMP:${now}`);
     if (t) {
       const endH = Math.min(t.h + 4, 23);
-      lines.push(`DTSTART;TZID=${TZ}:${ymd}T${pad(t.h)}${pad(t.min)}00`);
-      lines.push(`DTEND;TZID=${TZ}:${ymd}T${pad(endH)}${pad(endH === 23 ? 59 : t.min)}00`);
+      lines.push(`DTSTART;TZID=${TZ}:${ymdv}T${pad(t.h)}${pad(t.min)}00`);
+      lines.push(`DTEND;TZID=${TZ}:${ymdv}T${pad(endH)}${pad(endH === 23 ? 59 : t.min)}00`);
     } else {
       const d = new Date(e.date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1);
-      lines.push(`DTSTART;VALUE=DATE:${ymd}`, `DTEND;VALUE=DATE:${d.toISOString().slice(0, 10).replace(/-/g, '')}`);
+      lines.push(`DTSTART;VALUE=DATE:${ymdv}`, `DTEND;VALUE=DATE:${d.toISOString().slice(0, 10).replace(/-/g, '')}`);
     }
     lines.push(`SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(desc)}`, `LOCATION:${esc(LOCATION)}`, `CATEGORIES:${esc(e.game)}`, 'END:VEVENT');
   }

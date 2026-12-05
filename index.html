@@ -221,12 +221,17 @@ footer p+p{margin-top:6px}
   }
 
   function renderList(list){
-    const dated=list.filter(e=>e.date),undated=list.filter(e=>!e.date);
-    if(!dated.length&&!undated.length)return `<p class="empty">No upcoming ${game==='All'?'':esc(game)+' '}events yet. Check back soon!</p>`;
+    // One-off events are listed by month; recurring weeklies are collapsed to a
+    // single entry each (the calendar grid still shows every occurrence).
+    const oneoff=list.filter(e=>e.date&&!e.recurring);
+    const wkMap=new Map();
+    list.filter(e=>e.recurring||!e.date).forEach(e=>{const k=e.series||e.game+'|'+e.title;if(!wkMap.has(k))wkMap.set(k,e);});
+    const weekly=[...wkMap.values()];
+    if(!oneoff.length&&!weekly.length)return `<p class="empty">No upcoming ${game==='All'?'':esc(game)+' '}events yet. Check back soon!</p>`;
     let html='',cur='';
-    for(const e of dated){const d=parseD(e.date);const k=MONTHS[d.getMonth()]+' '+d.getFullYear();
+    for(const e of oneoff){const d=parseD(e.date);const k=MONTHS[d.getMonth()]+' '+d.getFullYear();
       if(k!==cur){html+=`<h2 class="month-h">${k}</h2>`;cur=k;}html+=card(e);}
-    if(undated.length){html+=`<section class="weekly"><h2 class="month-h">Weekly &amp; ongoing</h2>`+undated.map(e=>{
+    if(weekly.length){html+=`<section class="weekly"><h2 class="month-h">Weekly &amp; ongoing</h2>`+weekly.map(e=>{
       const c=colorFor(e.game);const meta=[e.dateText&&`<span><b>${esc(e.dateText)}</b></span>`,e.start&&`<span>${icon.clock}Starts <b>${esc(e.start)}</b></span>`,e.registration&&`<span>${icon.pen}Registration <b>${esc(e.registration)}</b></span>`,e.fee&&`<span>${icon.tag}Entry <b>${esc(e.fee)}</b></span>`].filter(Boolean).join('');
       return `<article class="ev" style="--c:${c}"><div class="info"><span class="tag">${esc(e.game)}</span><h3>${esc(e.title)}</h3><div class="meta">${meta}</div></div></article>`;}).join('')+`</section>`;}
     return html;
