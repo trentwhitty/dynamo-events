@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-05T15:42:20.783Z",
+  "updated": "2026-12-06T19:04:48.396Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "To Boldly Go",
-      "fee": "$40.00",
-      "registration": "5:30 PM - 6:30 PM",
-      "start": "6:30 PM",
-      "date": "2026-12-05",
-      "dateText": "Every Saturday",
-      "recurring": true,
-      "series": "Magic: the Gathering|To Boldly Go"
-    },
     {
       "game": "Pokemon",
       "title": "December Dynamo League Cup",
@@ -1310,6 +1299,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Other",
+      "title": "Dynamo Weekly Union Arena",
+      "fee": "$5.00",
+      "registration": "11:00 AM - 1:00 PM",
+      "start": "1:00 PM",
+      "date": "2027-03-28",
+      "dateText": "Every Sunday",
+      "recurring": true,
+      "series": "Other|Dynamo Weekly Union Arena"
     },
     {
       "game": "Pokemon",
