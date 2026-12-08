@@ -1,35 +1,6 @@
 {
-  "updated": "2026-12-06T19:04:48.396Z",
+  "updated": "2026-12-08T00:21:44.017Z",
   "events": [
-    {
-      "game": "Pokemon",
-      "title": "December Dynamo League Cup",
-      "fee": "$30.00",
-      "registration": "10:30 AM - 11:30 AM",
-      "start": "12:00",
-      "date": "2026-12-06",
-      "dateText": ""
-    },
-    {
-      "game": "Magic: the Gathering",
-      "title": "cEDH Monthly",
-      "fee": "$35.00",
-      "registration": "11:00 AM - 12:00 PM",
-      "start": "12:30 PM",
-      "date": "2026-12-06",
-      "dateText": ""
-    },
-    {
-      "game": "Other",
-      "title": "Dynamo Weekly Union Arena",
-      "fee": "$5.00",
-      "registration": "11:00 AM - 1:00 PM",
-      "start": "1:00 PM",
-      "date": "2026-12-06",
-      "dateText": "Every Sunday",
-      "recurring": true,
-      "series": "Other|Dynamo Weekly Union Arena"
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Casual Bracket 3 Commander",
@@ -115,6 +86,17 @@
       "dateText": "Every Saturday",
       "recurring": true,
       "series": "Magic: the Gathering|To Boldly Go"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2026-12-12",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -214,6 +196,17 @@
       "series": "Magic: the Gathering|To Boldly Go"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2026-12-19",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -289,6 +282,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2026-12-26",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -368,6 +372,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-01-02",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -445,6 +460,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-01-09",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -520,6 +546,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-01-16",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -608,6 +645,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-01-23",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -683,6 +731,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-01-30",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -762,6 +821,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-02-06",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -837,6 +907,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-02-13",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -916,6 +997,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-02-20",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -991,6 +1083,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-02-27",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -1070,6 +1173,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-03-06",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -1145,6 +1259,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-03-13",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Other",
@@ -1224,6 +1349,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-03-20",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -1301,6 +1437,17 @@
       "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-03-27",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
       "fee": "$5.00",
@@ -1310,6 +1457,17 @@
       "dateText": "Every Sunday",
       "recurring": true,
       "series": "Other|Dynamo Weekly Union Arena"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Casual Bracket 3 Commander",
+      "fee": "",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-03-30",
+      "dateText": "Every Tuesday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Casual Bracket 3 Commander"
     },
     {
       "game": "Pokemon",
