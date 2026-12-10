@@ -1,39 +1,6 @@
 {
-  "updated": "2026-12-08T00:21:44.017Z",
+  "updated": "2026-12-10T01:19:33.530Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "Casual Bracket 3 Commander",
-      "fee": "",
-      "registration": "",
-      "start": "6:30 PM",
-      "date": "2026-12-08",
-      "dateText": "Every Tuesday",
-      "recurring": true,
-      "series": "Magic: the Gathering|Casual Bracket 3 Commander"
-    },
-    {
-      "game": "Cyberpunk",
-      "title": "Dynamo Weekly Cyber Punk Night Brawls",
-      "fee": "$10.00",
-      "registration": "Register Online",
-      "start": "7:00 PM",
-      "date": "2026-12-09",
-      "dateText": "Every Wednesday",
-      "recurring": true,
-      "series": "Cyberpunk|Dynamo Weekly Cyber Punk Night Brawls"
-    },
-    {
-      "game": "Dragon Ball",
-      "title": "Dynamo Dragon Ball Super Fusion World",
-      "fee": "$5.00",
-      "registration": "5:30 PM - 6:30 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-09",
-      "dateText": "Every Wednesday",
-      "recurring": true,
-      "series": "Dragon Ball|Dynamo Dragon Ball Super Fusion World"
-    },
     {
       "game": "Shard Bug",
       "title": "Shard Bugs Constructed",
@@ -1468,6 +1435,61 @@
       "dateText": "Every Tuesday",
       "recurring": true,
       "series": "Magic: the Gathering|Casual Bracket 3 Commander"
+    },
+    {
+      "game": "Cyberpunk",
+      "title": "Dynamo Weekly Cyber Punk Night Brawls",
+      "fee": "$10.00",
+      "registration": "Register Online",
+      "start": "7:00 PM",
+      "date": "2027-03-31",
+      "dateText": "Every Wednesday",
+      "recurring": true,
+      "series": "Cyberpunk|Dynamo Weekly Cyber Punk Night Brawls"
+    },
+    {
+      "game": "Dragon Ball",
+      "title": "Dynamo Dragon Ball Super Fusion World",
+      "fee": "$5.00",
+      "registration": "5:30 PM - 6:30 PM",
+      "start": "7:00 PM",
+      "date": "2027-03-31",
+      "dateText": "Every Wednesday",
+      "recurring": true,
+      "series": "Dragon Ball|Dynamo Dragon Ball Super Fusion World"
+    },
+    {
+      "game": "Shard Bug",
+      "title": "Shard Bugs Constructed",
+      "fee": "$10.00",
+      "registration": "6:00 PM - 7:00 PM",
+      "start": "7:00 PM",
+      "date": "2027-04-01",
+      "dateText": "Every Thursday",
+      "recurring": true,
+      "series": "Shard Bug|Shard Bugs Constructed"
+    },
+    {
+      "game": "One Piece",
+      "title": "Dynamo Weekly One Piece",
+      "fee": "$5.00",
+      "registration": "6:00 PM - 7:00 PM",
+      "start": "7:00 PM",
+      "date": "2027-04-01",
+      "dateText": "Every Thursday",
+      "recurring": true,
+      "series": "One Piece|Dynamo Weekly One Piece"
+    },
+    {
+      "game": "Gundam",
+      "title": "Dynamo Weekly Gundam",
+      "fee": "$5.00",
+      "registration": "6:30 PM - 7:00 PM",
+      "start": "7:00 PM",
+      "date": "2027-04-01",
+      "dateText": "Every Thursday",
+      "recurring": true,
+      "series": "Gundam|Dynamo Weekly Gundam"
     },
     {
       "game": "Pokemon",
