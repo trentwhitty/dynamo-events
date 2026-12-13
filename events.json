@@ -1,28 +1,6 @@
 {
-  "updated": "2026-12-12T03:58:45.455Z",
+  "updated": "2026-12-13T02:36:28.897Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "To Boldly Go",
-      "fee": "$40.00",
-      "registration": "5:30 PM - 6:30 PM",
-      "start": "6:30 PM",
-      "date": "2026-12-12",
-      "dateText": "Every Saturday",
-      "recurring": true,
-      "series": "Magic: the Gathering|To Boldly Go"
-    },
-    {
-      "game": "Magic: the Gathering",
-      "title": "Cube Draft Night",
-      "fee": "$10.00",
-      "registration": "",
-      "start": "6:30 PM",
-      "date": "2026-12-12",
-      "dateText": "Every Saturday",
-      "recurring": true,
-      "series": "Magic: the Gathering|Cube Draft Night"
-    },
     {
       "game": "Other",
       "title": "Dynamo Weekly Union Arena",
@@ -1563,6 +1541,17 @@
       "dateText": "Every Saturday",
       "recurring": true,
       "series": "Magic: the Gathering|Cube Draft Night"
+    },
+    {
+      "game": "Other",
+      "title": "Dynamo Weekly Union Arena",
+      "fee": "$5.00",
+      "registration": "11:00 AM - 1:00 PM",
+      "start": "1:00 PM",
+      "date": "2027-04-04",
+      "dateText": "Every Sunday",
+      "recurring": true,
+      "series": "Other|Dynamo Weekly Union Arena"
     },
     {
       "game": "Pokemon",
