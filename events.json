@@ -1,26 +1,6 @@
 {
-  "updated": "2026-12-13T02:36:28.897Z",
+  "updated": "2026-12-14T02:22:05.434Z",
   "events": [
-    {
-      "game": "Other",
-      "title": "Dynamo Weekly Union Arena",
-      "fee": "$5.00",
-      "registration": "11:00 AM - 1:00 PM",
-      "start": "1:00 PM",
-      "date": "2026-12-13",
-      "dateText": "Every Sunday",
-      "recurring": true,
-      "series": "Other|Dynamo Weekly Union Arena"
-    },
-    {
-      "game": "Magic: the Gathering",
-      "title": "Bracket 3 Commander Tournament",
-      "fee": "$15.00",
-      "registration": "11:30 PM - 12:30 PM",
-      "start": "12:30 PM",
-      "date": "2026-12-13",
-      "dateText": ""
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Casual Bracket 3 Commander",
