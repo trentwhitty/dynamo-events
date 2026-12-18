@@ -1,39 +1,6 @@
 {
-  "updated": "2026-12-17T17:06:41.711Z",
+  "updated": "2026-12-18T16:38:06.771Z",
   "events": [
-    {
-      "game": "Shard Bug",
-      "title": "Shard Bugs Constructed",
-      "fee": "$10.00",
-      "registration": "6:00 PM - 7:00 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-17",
-      "dateText": "Every Thursday",
-      "recurring": true,
-      "series": "Shard Bug|Shard Bugs Constructed"
-    },
-    {
-      "game": "One Piece",
-      "title": "Dynamo Weekly One Piece",
-      "fee": "$5.00",
-      "registration": "6:00 PM - 7:00 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-17",
-      "dateText": "Every Thursday",
-      "recurring": true,
-      "series": "One Piece|Dynamo Weekly One Piece"
-    },
-    {
-      "game": "Gundam",
-      "title": "Dynamo Weekly Gundam",
-      "fee": "$5.00",
-      "registration": "6:30 PM - 7:00 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-17",
-      "dateText": "Every Thursday",
-      "recurring": true,
-      "series": "Gundam|Dynamo Weekly Gundam"
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Draft (Chaos)",
