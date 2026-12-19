@@ -1,26 +1,6 @@
 {
-  "updated": "2026-12-18T16:38:06.771Z",
+  "updated": "2026-12-19T15:43:26.907Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "Draft (Chaos)",
-      "fee": "$30.00",
-      "registration": "6:30 PM - 6:30 PM",
-      "start": "6:30 PM",
-      "date": "2026-12-18",
-      "dateText": "Every Friday",
-      "recurring": true,
-      "series": "Magic: the Gathering|Draft (Chaos)"
-    },
-    {
-      "game": "Magic: the Gathering",
-      "title": "Marvel Double Feature (Two Headed Giant Booster Draft)",
-      "fee": "$20.00",
-      "registration": "5:30 PM - 7:00 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-18",
-      "dateText": ""
-    },
     {
       "game": "Magic: the Gathering",
       "title": "To Boldly Go",
@@ -1532,6 +1512,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "Gundam|Dynamo Weekly Gundam"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-04-10",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Pokemon",
