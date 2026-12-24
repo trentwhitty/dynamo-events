@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:46:04.978Z",
+  "updated": "2026-12-24T17:34:56.971Z",
   "events": [
     {
       "game": "One Piece",
@@ -621,6 +621,17 @@
       "dateText": "Every Tuesday",
       "recurring": true,
       "series": "Magic: the Gathering|Casual Bracket 3 Commander"
+    },
+    {
+      "game": "One Piece",
+      "title": "Dynamo Weekly One Piece",
+      "fee": "$5.00",
+      "registration": "6:00 PM - 7:00 PM",
+      "start": "7:00 PM",
+      "date": "2027-04-15",
+      "dateText": "Every Thursday",
+      "recurring": true,
+      "series": "One Piece|Dynamo Weekly One Piece"
     },
     {
       "game": "Pokemon",
