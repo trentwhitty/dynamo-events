@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-24T17:34:56.971Z",
+  "updated": "2026-12-25T17:30:20.547Z",
   "events": [
-    {
-      "game": "One Piece",
-      "title": "Dynamo Weekly One Piece",
-      "fee": "$5.00",
-      "registration": "6:00 PM - 7:00 PM",
-      "start": "7:00 PM",
-      "date": "2026-12-24",
-      "dateText": "Every Thursday",
-      "recurring": true,
-      "series": "One Piece|Dynamo Weekly One Piece"
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Draft (Chaos)",
