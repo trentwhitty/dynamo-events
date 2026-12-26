@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-25T17:30:20.547Z",
+  "updated": "2026-12-26T16:47:05.327Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "Draft (Chaos)",
-      "fee": "$30.00",
-      "registration": "6:30 PM - 6:30 PM",
-      "start": "6:30 PM",
-      "date": "2026-12-25",
-      "dateText": "Every Friday",
-      "recurring": true,
-      "series": "Magic: the Gathering|Draft (Chaos)"
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Cube Draft Night",
@@ -621,6 +610,17 @@
       "dateText": "Every Thursday",
       "recurring": true,
       "series": "One Piece|Dynamo Weekly One Piece"
+    },
+    {
+      "game": "Magic: the Gathering",
+      "title": "Cube Draft Night",
+      "fee": "$10.00",
+      "registration": "",
+      "start": "6:30 PM",
+      "date": "2027-04-17",
+      "dateText": "Every Saturday",
+      "recurring": true,
+      "series": "Magic: the Gathering|Cube Draft Night"
     },
     {
       "game": "Pokemon",
