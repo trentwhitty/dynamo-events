@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-26T16:47:05.327Z",
+  "updated": "2026-12-27T17:17:00.772Z",
   "events": [
-    {
-      "game": "Magic: the Gathering",
-      "title": "Cube Draft Night",
-      "fee": "$10.00",
-      "registration": "",
-      "start": "6:30 PM",
-      "date": "2026-12-26",
-      "dateText": "Every Saturday",
-      "recurring": true,
-      "series": "Magic: the Gathering|Cube Draft Night"
-    },
     {
       "game": "Magic: the Gathering",
       "title": "Bracket 4 Commander Tournament",
